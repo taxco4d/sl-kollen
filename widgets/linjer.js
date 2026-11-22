@@ -590,7 +590,12 @@ head.setPadding(6, SMALL ? 10 : 12, 6, SMALL ? 10 : 12);
 head.size = new Size(0, 36); // fast höjd så att iOS inte pressar ihop headern i medium
 head.centerAlignContent();
 
-const contentW = Device.screenSize().width - 55 - 24; // uppskattad innehållsbredd
+// Widgetens bredd: på hemskärmen är den större än i appens förhandsvisning. Uppmätt: skärm 393 pt = widget 354 pt.
+// Okända skärmar och förhandsvisning i appen: försiktig uppskattning (skärm - 55), så att inget klipps.
+const SCREEN_W = Device.screenSize().width;
+const HOME_W = { 393: 354 };
+const widgetW = (config.runsInWidget && HOME_W[SCREEN_W]) || SCREEN_W - 55;
+const contentW = widgetW - 24; // minus 12 pt padding per sida
 const colW = Math.floor((contentW - 9) / 2);
 const ALLD = error ? [] : deps
   .map(d => ({ d, i: info(d, now) }))
