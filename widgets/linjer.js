@@ -345,7 +345,7 @@ function pill(parent, i, big, narrow) {
 function column(parent, title, list, colW) {
   const col = parent.addStack();
   col.layoutVertically();
-  col.size = new Size(colW, 0);
+  // Ingen fast bredd: de två kolumnerna delar på raden lika och når båda kanterna på alla enheter. colW används bara för att välja textstorlek.
   if (list.length === 0) {
     const t = col.addText("–");
     t.font = Font.systemFont(18);
@@ -377,21 +377,17 @@ function column(parent, title, list, colW) {
       lt.lineLimit = 1;
       row.addSpacer(3);
     }
-    const destW = colW - 38 - 4 - (lineNo ? 27 : 0) - (spar ? 19 : 0);
+    const destW = colW - 38 - 4 - (lineNo ? 27 : 0) - (spar ? 19 : 0) - 8; // 8 pt: minsta längd på den flexibla spacern före spårrutan
     const dFs = fitSize(dName, destW * 0.9, 8.5, 15); // Verklig bredd ≈ 1,05 × tabellen (uppmätt via Namnprov), därför 0,9
     const ds = row.addStack();
-    ds.size = new Size(destW, 0);
     const dest = ds.addText(dName);
     dest.font = Font.mediumSystemFont(dFs);
     dest.textColor = Color.white();
     dest.lineLimit = 1;
     // Ingen autokrympning när namnet ryms (annars krymper iOS texten i mellan men inte i stor). Bara om det inte ryms ens på minsta storlek.
     dest.minimumScaleFactor = emWidth(dName) * dFs > destW * 0.9 ? 0.75 : 1;
-    dest.leftAlignText();
-    // Ingen spacer: den åt upp ca 9 av 64 pt. Vänsterställ med högerpadding i stället (uppmätt via Namnprov).
-    ds.setPadding(0, 0, 0, Math.max(0, Math.round(destW - emWidth(dName) * dFs * 1.06)));
+    row.addSpacer(); // flexibel: spårrutan hamnar vid kolumnens högerkant, oavsett enhetens bredd
     if (spar) {
-      row.addSpacer(3);
       const sb = row.addStack();
       sb.size = new Size(16, 15);
       sb.cornerRadius = 4;
@@ -615,13 +611,12 @@ if (!SMALL && !error) {
   (TERM ? [TERM_TITLE, ""] : bt).forEach((tt, bi) => {
     if (bi) band.addSpacer(9);
     const bc = band.addStack();
-    bc.size = new Size(colW, 0);
     const h = bc.addText(tt);
     h.font = Font.mediumSystemFont(10);
     h.textColor = Color.gray();
     h.lineLimit = 1;
+    bc.addSpacer();
   });
-  band.addSpacer();
 }
 
 const content = w.addStack();
