@@ -420,6 +420,8 @@ const SL = ALLD.filter(x => x.d.direction_code === 1);
 // Ändstation: tågen går bara åt ett håll. Då delas listan i två kolumner i tidsordning i stället för en tom kolumn.
 const TERM = !error && (NL.length === 0) !== (SL.length === 0);
 const TERM_LIST = NL.length ? NL : SL;
+// Ändstation: dela jämnt mellan kolumnerna när det är få avgångar (annars hamnar allt i vänster kolumn och höger blir tom)
+const TPER = Math.max(1, Math.min(ROWS, Math.ceil(TERM_LIST.length / 2)));
 const TERM_TITLE = NL.length ? "NORR" : "SÖDER";
 if (!SMALL && !error) {
   const band = w.addStack();
@@ -512,13 +514,13 @@ if (error) {
       smallRow(body, "SÖDER", sl[0]);
     }
   } else {
-    column(body, "NORR", TERM ? TERM_LIST.slice(0, ROWS) : all.filter(x => x.d.direction_code === 2), colW);
+    column(body, "NORR", TERM ? TERM_LIST.slice(0, TPER) : all.filter(x => x.d.direction_code === 2), colW);
     body.addSpacer(4);
     const div = body.addStack();
     div.size = new Size(1, 4 + ROWS * 23);
     div.backgroundColor = new Color("#2c2c2e");
     body.addSpacer(4);
-    column(body, "SÖDER", TERM ? TERM_LIST.slice(ROWS, ROWS * 2) : all.filter(x => x.d.direction_code === 1), colW);
+    column(body, "SÖDER", TERM ? TERM_LIST.slice(TPER, TPER * 2) : all.filter(x => x.d.direction_code === 1), colW);
   }
 }
 content.addSpacer();
