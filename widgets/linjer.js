@@ -649,7 +649,11 @@ const badge = top.addImage(lineBadge(LINE_LETTER, LINE_COLOR));
 badge.imageSize = new Size(24, 24);
 top.addSpacer(6);
 const t1 = top.addText(stName);
-t1.font = Font.boldSystemFont(SMALL ? 15 : 16);
+if (SMALL) {
+  const smallW = SCREEN_W === 393 ? 158 : Math.floor(SCREEN_W * 0.39); // liten widget är ca 158 pt på 393 pt-skärm
+  const hAvail = smallW - 20 - 24 - 6 - 11 - 6; // padding, märke, mellanrum, ikon
+  t1.font = Font.boldSystemFont(fitSize(stName, hAvail * 0.9, 10, 15));
+} else t1.font = Font.boldSystemFont(16);
 t1.textColor = HEAD_FG;
 t1.lineLimit = 1;
 t1.minimumScaleFactor = 0.7;

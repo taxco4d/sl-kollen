@@ -72,6 +72,9 @@ Alla utom två är provade mot riktig data:
 - **Båt** är inte provad än.
 - **Gula linjen** (Fridhemsplan–Älvsjö) hade inte öppnat när SL-kollen byggdes. Skriptet är förberett i förväg och kan behöva justeras efter öppningen.
 
+## Projektet
+SL-kollen ligger i GitHub-organisationen **taxco4d**, som samlar mina publika projekt. Testversioner kommer att ligga på grenen `beta`. Layouten anpassar sig efter widgetens bredd, så de två kolumnerna fyller hela bredden på olika iPhone-modeller.
+
 ## Uppdateringar
 Skripten hämtar sin kod härifrån varje gång de körs, så du får ändringar automatiskt (GitHub fördröjer ca 5 minuter). Det betyder också att du kör kod från den här repon, så dela den bara med folk du litar på.
 
