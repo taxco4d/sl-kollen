@@ -6,7 +6,7 @@ const LINJE = "saltsjobanan";
 // Du kan också skriva stationen i widgetens Parameter, eller välja i appen när du kör skriptet.
 const STATION = "";
 
-const URL = "https://raw.githubusercontent.com/rdzvz6s5h6-cyber/SL-kollen/main/widgets/linjer.js";
+const URL = "https://raw.githubusercontent.com/taxco4d/SL-kollen/main/widgets/linjer.js";
 
 const fm = FileManager.local();
 const cache = fm.joinPath(fm.documentsDirectory(), `sl_linje_cache_${LINJE}.js`);
