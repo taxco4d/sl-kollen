@@ -6,10 +6,10 @@ Widgets för iPhone som visar nästa avgångar från din närmaste SL-station el
   <img src="bilder/pendeltag-liten.jpg" width="180" alt="Liten">
 </p>
 <p align="center">
-  <img src="bilder/pendeltag-mellan.jpg" width="380" alt="Mellan">
+  <img src="bilder/widget-mellan.jpg" width="380" alt="Mellan: blå linjen, T-Centralen">
 </p>
 <p align="center">
-  <img src="bilder/pendeltag-stor.jpg" width="380" alt="Stor">
+  <img src="bilder/widget-stor.jpg" width="380" alt="Stor: röda linjen, Telefonplan">
 </p>
 
 Storlekar: liten, mellan och stor.
