@@ -61,6 +61,7 @@ Vill du ha flera linjer gör du ett skript per linje. Lägg widgetarna i en iOS-
 - På en ändstation, där tågen bara går åt ett håll, delas tågen i två kolumner i tidsordning i stället för en tom kolumn.
 - Buss, båt, Närmast station och Hela stationen visar en lista över alla linjer från platsen i tidsordning, med linjenumret bredvid. Blåbussar har blå bricka och övriga bussar röd.
 - Långa stationsnamn förkortas (till exempel Sthlm Ö, Mörby C, Farsta str.) och textstorleken räknas ut per namn, så att inget klipps. Storleken är kalibrerad mot riktiga skärmdumpar.
+- Knappen uppe till höger uppdaterar widgeten direkt utan att öppna Scriptable. Den kräver iOS 17 eller senare och Scriptable 1.8 eller senare. På äldre versioner visas ingen knapp och widgeten fungerar som vanligt.
 - Platsen står i en liten ruta: Spår för tåg och tunnelbana, Läge för buss och Brygga för båt.
 - Stor buss-, Närmast station- och Hela stationen-widget visar upp till 10 avgångar. Finns det störningar visas de i sin helhet och tar då plats från de sista avgångarna.
 
