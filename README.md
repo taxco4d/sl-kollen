@@ -3,13 +3,13 @@
 Widgets för iPhone som visar nästa avgångar från din närmaste SL-station eller SL-hållplats: minuter kvar, färg för försening och trafikläget. Bara text.
 
 <p align="center">
-  <img src="bilder/pendeltag-liten.jpg" width="180" alt="Liten">
+  <img src="bilder/widget-liten.jpg" width="180" alt="Liten: Roslagsbanan, Tekniska högskolan">
 </p>
 <p align="center">
-  <img src="bilder/widget-mellan.jpg" width="380" alt="Mellan: blå linjen, T-Centralen">
+  <img src="bilder/widget-mellan.jpg" width="380" alt="Mellan: pendeltåg, Älvsjö">
 </p>
 <p align="center">
-  <img src="bilder/widget-stor.jpg" width="380" alt="Stor: röda linjen, Telefonplan">
+  <img src="bilder/widget-stor.jpg" width="380" alt="Stor: röda linjen, Midsommarkransen">
 </p>
 
 Storlekar: liten, mellan och stor.
