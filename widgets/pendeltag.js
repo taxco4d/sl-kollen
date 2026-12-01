@@ -487,13 +487,20 @@ if (!SMALL) {
   const ur = right.addStack();
   ur.centerAlignContent();
   ur.addSpacer();
-  const ic = ur.addImage(SFSymbol.named("arrow.clockwise").image);
-  ic.imageSize = new Size(10, 10);
-  ic.tintColor = HEAD_FG_SOFT;
-  ur.addSpacer(3);
   const t2 = ur.addText(stamp);
   t2.font = Font.systemFont(10);
   t2.textColor = HEAD_FG_SOFT;
+}
+// Uppdateringsknapp längst till höger i headern (Scriptable 1.8+, iOS 17+). Saknas den i stacken görs inget.
+try {
+  if (typeof top.addRefreshButton === "function") {
+    top.addSpacer(8);
+    top.addRefreshButton("↻");
+  } else if (!config.runsInWidget) {
+    console.log("addRefreshButton saknas i headern (WidgetStack)");
+  }
+} catch (e) {
+  if (!config.runsInWidget) console.log("Uppdateringsknapp: " + e);
 }
 content.addSpacer(3);
 
