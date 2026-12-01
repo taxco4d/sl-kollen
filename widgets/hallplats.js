@@ -434,8 +434,8 @@ const HEAD_FG_SOFT = new Color(HEAD_FG.hex, 0.8);
 const HEAD_FG_RING = new Color(HEAD_FG.hex, 0.75);
 const head = w.addStack();
 head.backgroundColor = new Color(topColor);
-head.setPadding(3, SMALL ? 10 : 12, 3, SMALL ? 10 : 12);
-head.size = new Size(0, 38); // fast höjd så att iOS inte pressar ihop headern i medium
+head.setPadding(2, SMALL ? 10 : 12, 2, SMALL ? 10 : 12);
+head.size = new Size(0, 40); // fast höjd så att iOS inte pressar ihop headern i medium
 head.centerAlignContent();
 
 // Samma uppskattade widgetbredd som linjewidgetarna (skärmbredd - 55), så innehållet aldrig blir bredare än widgeten
@@ -571,8 +571,8 @@ try {
   if (typeof top.addRefreshButton === "function") {
     top.addSpacer(8);
     const rb = top.addStack(); // vit cirkel runt knappen: pilen är alltid systemblå, så vit botten ger kontrast på alla färger
-    rb.size = new Size(30, 30);
-    rb.cornerRadius = 15;
+    rb.size = new Size(36, 36);
+    rb.cornerRadius = 18;
     rb.backgroundColor = Color.white();
     rb.centerAlignContent();
     rb.addRefreshButton("↻");
